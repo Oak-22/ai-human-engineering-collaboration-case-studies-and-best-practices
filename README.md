@@ -17,11 +17,11 @@ the agent's output or the tooling around it shaped my decisions.
 | 05 | [Instruction–output alignment gap](05_media_pipeline_instruction_output_alignment_gap/README.md) | Media asset processing pipeline |
 | 06 | [Agent–operator objective mismatch](06_media_pipeline_agent_operator_objective_mismatch/README.md) | Media asset processing pipeline |
 | 07 | [An AI quality gate on long renders](07_jb_motion_render_watchdog/README.md) | jb-motion (Blender) |
-| 08 | [Who judged the stubborn 5?](08_stubborn_5_postmortem/index.html) (post-mortem) | Review Loop (darktable) |
-| 09 | [What was the log for?](09_instruction_log_purpose_revisited/index.html) (02 revisited) | Agent instruction system |
+| 08 | [Who judged the stubborn 5?](https://oak-22.github.io/ai-human-engineering-collaboration-case-studies-and-best-practices/08_stubborn_5_postmortem/) (post-mortem) | Review Loop (darktable) |
+| 09 | [What was the log for?](https://oak-22.github.io/ai-human-engineering-collaboration-case-studies-and-best-practices/09_instruction_log_purpose_revisited/) (02 revisited) | Agent instruction system |
 
-08 and 09 are HTML pages with screenshot cards of the session logs. GitHub shows only their source,
-so to read them, clone the repo and open `index.html` in a browser.
+08 and 09 are web pages with screenshot cards of the session logs; the links open them in the
+browser.
 
 Supporting material for 01–04:
 
