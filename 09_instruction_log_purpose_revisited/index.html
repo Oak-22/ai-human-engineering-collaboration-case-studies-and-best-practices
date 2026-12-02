@@ -1,0 +1,119 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Case study 02 · what was the log for?</title>
+<style>
+body{margin:0;background:#f4f1ea;color:#1d1d1d;font:17px/1.6 Charter,"Iowan Old Style",Georgia,serif}
+main{max-width:720px;margin:0 auto;padding:56px 24px 96px}
+h1{font:600 30px/1.2 -apple-system,system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.sub{font:14px -apple-system,system-ui,sans-serif;color:#777;margin:0 0 36px}
+h2{font:600 13px -apple-system,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#8a6d2b;margin:44px 0 10px}
+p{margin:0 0 14px}
+figure{margin:18px 0 26px}
+figure img{width:100%;display:block}
+figcaption{font:13px/1.45 -apple-system,system-ui,sans-serif;color:#666;margin:4px 14px 0}
+.tl{border-left:2px solid #d8cfba;padding-left:20px;margin-left:4px}
+.tl h3{font:600 15px -apple-system,system-ui,sans-serif;margin:26px 0 4px;position:relative}
+.tl h3::before{content:"";position:absolute;left:-27px;top:5px;width:12px;height:12px;border-radius:50%;background:#d9a650}
+.tl h3.bad::before{background:#c0533a}
+ul{padding-left:20px;margin:0 0 14px}li{margin:0 0 6px}
+.note{font:13px/1.5 -apple-system,system-ui,sans-serif;color:#777;border-top:1px solid #ddd5c4;padding-top:14px;margin-top:48px}
+.lead{font-size:19px;line-height:1.6;border-left:3px solid #d9a650;padding:2px 0 2px 18px;margin:0 0 8px;color:#2a2a2a}
+.tag{font:600 10px -apple-system,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:2px 6px;border-radius:3px;margin-left:8px;vertical-align:2px}
+.tag.sign{background:#e6eef8;color:#3a5f8f}.tag.fault{background:#f6e0da;color:#9a3b25}.tag.cause{background:#efe6cf;color:#7a5f1e}.tag.turn{background:#e3efe0;color:#3d6b34}
+.legend{font:13px -apple-system,system-ui,sans-serif;color:#666;margin:0 0 6px}
+h3.sign::before{background:#6d8fbd}h3.turn::before{background:#6a9a5f}
+</style>
+<main>
+<h1>What was the log for?</h1>
+<p class="sub">Case study 02 · prompt-to-instruction log · session with Codex (GPT-5.5), Jun 23, 2026 · written in my voice, the human's. "Codex" is the AI.</p>
+
+<p class="lead">Codex's summary hinted that the log shouldn't be loaded on every run. I matched that against something I already knew (more context can make an agent worse), asked, and Codex confirmed it and proposed looking the log up only when needed. This was ordinary refinement. The part worth keeping is <i>what</i> got refined: my reason for the feature, which no review of the build would have shown.</p>
+
+<h2>Summary</h2>
+<p>I was setting up shared instruction files for my coding agents. I proposed a <b>prompt-to-instruction log</b>: keep the raw prompt that led to each rule, with the rule pointing back to it. My reason: "this can encode more contextual tokens, strengthening/expanding the agent context at runtime." Codex built the log, the first rule and the link between them in under a minute, as I had described them. Its summary said what each file does. It said nothing about my reason.</p>
+<p>I read the summary as implying that only the rule would be loaded at runtime, and asked what the log was worth if my theory wasn't right. Codex replied that my theory was "not wrong" but needed "a sharper split". It agreed that loading the whole log every time would weaken the agent, and proposed a different job for the log: provenance, looked up when a rule is unclear, disputed or being edited. The files stayed as they were that day. I kept my original reason in the first log entry and had the exchange written up. Ten days later, on Jul 3, the log got a routing line that makes it load only when needed.</p>
+
+<h2>What was refined</h2>
+<p>Not the build, at first. Codex's build matched my request, and it didn't settle how the log would be loaded: the log sat in <code>global/</code>, next to the rule files, and was listed in the index the agents read. Nothing that day stopped an agent loading it on every run. The next edits went into the write-up, not the log or the rule file.</p>
+<p>What changed that day was the reason, which decides how the log is used. Loaded into every session, it would add noise. Looked up when needed, it stays useful as the log grows. A review of the build couldn't have shown this, and Codex had no reason to raise it: it had done what I asked.</p>
+<p>The design caught up on Jul 3. Following a workflow I'd seen elsewhere, I had Codex add a one-sentence <code>Routing:</code> line to the top of every instruction file, so agents load a file only when its routing line matches the task. The log's reads: "Read this file fully when adding, tracing, or auditing reusable instructions derived from prompts." That carries out the reframe for the log, though it came from a separate change across all the files, not as a follow-up to this one.</p>
+
+<h2>Timeline</h2>
+<p class="legend"><span class="tag sign">gap</span> what the AI didn't address &nbsp; <span class="tag turn">question</span> where I pushed back &nbsp; <span class="tag cause">reframe</span> where the reason or design changed</p>
+<div class="tl">
+<h3>I propose a feature, with a reason</h3>
+<p>The example was a naming inconsistency in my pipeline's Stage 1 file names. I asked for the raw observation to be logged, the rule written, and the rule to point back to the log. Then I gave my reason.</p>
+<figure><img src="1_idea.png"><figcaption>The reason: more context at runtime makes the agent stronger.</figcaption></figure>
+
+<h3 class="sign">Codex builds it and leaves the reason alone<span class="tag sign">gap</span></h3>
+<p>The log, the rule and the link were done in under a minute. The build didn't settle how the log would load. The summary described the files' roles, a split that was already in my request, in words that hinted the log was background and the rule was what counts. It didn't say whether my reason held.</p>
+<figure><img src="2_impl.png"><figcaption>Codex's summary. It covers the build, not the reason.</figcaption></figure>
+
+<h3 class="turn">I question the reason<span class="tag turn">question</span></h3>
+<p>I read the summary as implying only the rule would be loaded at runtime, which matched something I already knew: too much always-loaded context weakens an agent's answers. So I asked what the log was worth if my theory was wrong. That reading was my inference. The summary didn't state it.</p>
+<figure><img src="3_challenge.png"><figcaption>Four minutes later.</figcaption></figure>
+
+<h3>Codex reframes the reason<span class="tag cause">reframe</span></h3>
+<p>Codex said my theory was "not wrong", agreed that loading everything would hurt, and proposed the log as provenance, like an ADR for instructions. Then it offered a replacement wording for my theory.</p>
+<figure><img src="4_reframe.png"><figcaption>Ten seconds after my question. The purpose changed that day; the files didn't.</figcaption></figure>
+
+<h3 class="turn">I keep the original and write up the loop<span class="tag turn">question</span></h3>
+<p>Rather than rewrite my first log entry to match, I kept it as the record of the original reason and asked for the exchange to be captured as a case study.</p>
+<figure><img src="5_capture.png"><figcaption>The loop as I described it at the time: an ordinary refinement loop.</figcaption></figure>
+
+<h3 class="turn">I ask whether to record my inference<span class="tag turn">question</span></h3>
+<p>Codex's first draft said only that I "challenged the premise". I asked whether to record why: Codex hadn't confirmed my theory, and I had read that as reasoning from a known rule.</p>
+<figure><img src="6_nuance.png"><figcaption>The detail I wanted kept.</figcaption></figure>
+
+<h3>We name the dynamic together</h3>
+<p>Codex framed the signal as two-way but uneven. I took that and added the part about "reach": the AI goes beyond the request, and it's on me to notice and use it.</p>
+<figure><img src="7a_asym.png"><figcaption>Codex's phrase.</figcaption></figure>
+<figure><img src="7b_reach.png"><figcaption>My addition, which Codex tightened into the case study's wording.</figcaption></figure>
+
+<h3>Jul 3: the log loads only when needed<span class="tag cause">reframe</span></h3>
+<p>In a separate session I had Codex add a <code>Routing:</code> line to the top of every instruction file. The log's line limits it to adding, tracing or auditing instructions. That is the reframe, now in the files.</p>
+</div>
+
+<h2>What this is, and isn't</h2>
+<ul>
+<li><b>It is a refinement loop.</b> I proposed, Codex built, I questioned, Codex reframed. That's how most of my work with AI goes.</li>
+<li><b>It isn't Codex hiding a position.</b> Its summary covered what it built. It didn't argue with my reason, but it hadn't been asked to.</li>
+<li><b>The design changed later, by another route.</b> On Jun 23 only the purpose changed. The files changed on Jul 3, through a routing line added to every instruction file. The reframe and that change share an idea, and both stem from the same known fact.</li>
+<li><b>The original write-up overstated it.</b> It said my question "exposed a design flaw in the initial framing". The flaw was in my reason, not in the design Codex built.</li>
+</ul>
+
+<h2>What worked</h2>
+<ul>
+<li><b>Questioning the premise, not only the output (the main finding).</b> The build was fine. The reason was the part nobody had checked, and the part that decides future use.</li>
+<li><b>Using the first build to think with.</b> A working version made the trade-off concrete enough to ask about.</li>
+<li><b>Keeping the original reason.</b> The first log entry still records what I thought before, so the change of mind can be traced.</li>
+</ul>
+
+<h2>Why</h2>
+<p><b>Codex's side.</b> It did what was asked and reported on that. Whether the reason held wasn't part of the task, so it didn't come up until I asked. Once asked, it answered at once, with a view it could have offered at the start.</p>
+<p><b>My side.</b> I read the summary for what it didn't cover, not only for whether the work was done. It was late morning, about an hour into the session, on a small change.</p>
+<p><b>Together.</b> An AI checks its work against the request. Checking the request's premise falls to me unless I ask.</p>
+
+<h2>Who said what</h2>
+<p>Checked against the session log, since the write-up blends both voices:</p>
+<ul>
+<li>The feature, the rule pointing back to the log, and the "more context" theory: mine.</li>
+<li>That Codex hadn't confirmed my theory, and that only the rule would load at runtime: my reading of its summary.</li>
+<li>"Not wrong… a sharper split", "instruction provenance and selective retrieval", the ADR comparison and the replacement wording for my theory: Codex's.</li>
+<li>"Bidirectional but asymmetric": Codex's. "Reach", and the human having to recognise it: mine.</li>
+<li>The case study text itself: drafted by Codex, steered and revised by me.</li>
+<li>The routing lines (Jul 3): my request, after a workflow I'd seen from another engineer. The wording was written by Codex.</li>
+</ul>
+
+<h2>Against the stubborn 5</h2>
+<p>A weaker link than I first drew, but a real one. In both cases the unchecked part was a premise, not the work. In June it was my reason for the log, and I checked it. On Dec 1 it was Claude's verdict that five frames had failed, built into the question it asked me, and neither of us checked it. Here the premise was mine and the AI wasn't asked to test it. There it was the AI's, and I took it as given.</p>
+
+<h2>What came out of it</h2>
+<ul>
+<li>The prompt-to-instruction log, used as provenance rather than runtime context, and since Jul 3 loaded only through its routing line. Later entries followed (for example <code>PIL-2026-07-03-002</code>).</li>
+<li>Case study 02 in the AEP repo, under <code>evidence/human-ai-collaboration-case-studies/</code>.</li>
+<li>The principle it ends on: treat intermediate AI output as something to critique, not a final answer. To that I'd add: critique the premise behind the request too, not only the output.</li>
+</ul>
+
+<p class="note">The excerpts are exact text from the Codex session log (<code>~/.codex/sessions/2026/06/23/rollout-…-019ef57f….jsonl</code>), rendered as cards and screenshotted. They aren't captures of the app window. Ellipses mark cuts, highlights were added, typos are kept, and times are local. The Jul 3 change is from a separate Codex session (<code>rollout-2026-06-29…-019f14cc….jsonl</code>), with no excerpt card. Earlier versions of this page are saved as <code>index.v1.html</code> and <code>index.v2.html</code>.</p>
+</main>

@@ -1,0 +1,99 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Post-mortem · who judged the stubborn 5</title>
+<style>
+body{margin:0;background:#f4f1ea;color:#1d1d1d;font:17px/1.6 Charter,"Iowan Old Style",Georgia,serif}
+main{max-width:720px;margin:0 auto;padding:56px 24px 96px}
+h1{font:600 30px/1.2 -apple-system,system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.sub{font:14px -apple-system,system-ui,sans-serif;color:#777;margin:0 0 36px}
+h2{font:600 13px -apple-system,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#8a6d2b;margin:44px 0 10px}
+p{margin:0 0 14px}
+figure{margin:18px 0 26px}
+figure img{width:100%;display:block}
+figcaption{font:13px/1.45 -apple-system,system-ui,sans-serif;color:#666;margin:4px 14px 0}
+.tl{border-left:2px solid #d8cfba;padding-left:20px;margin-left:4px}
+.tl h3{font:600 15px -apple-system,system-ui,sans-serif;margin:26px 0 4px;position:relative}
+.tl h3::before{content:"";position:absolute;left:-27px;top:5px;width:12px;height:12px;border-radius:50%;background:#d9a650}
+.tl h3.bad::before{background:#c0533a}
+ul{padding-left:20px;margin:0 0 14px}li{margin:0 0 6px}
+.note{font:13px/1.5 -apple-system,system-ui,sans-serif;color:#777;border-top:1px solid #ddd5c4;padding-top:14px;margin-top:48px}
+.lead{font-size:19px;line-height:1.6;border-left:3px solid #d9a650;padding:2px 0 2px 18px;margin:0 0 8px;color:#2a2a2a}
+.tag{font:600 10px -apple-system,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:2px 6px;border-radius:3px;margin-left:8px;vertical-align:2px}
+.tag.sign{background:#e6eef8;color:#3a5f8f}.tag.fault{background:#f6e0da;color:#9a3b25}.tag.cause{background:#efe6cf;color:#7a5f1e}
+.legend{font:13px -apple-system,system-ui,sans-serif;color:#666;margin:0 0 6px}
+h3.sign::before{background:#6d8fbd}
+</style>
+<main>
+<h1>Who judged the stubborn 5?</h1>
+<p class="sub">Post-mortem · suit match session with Claude, Dec 1–2 · a client wedding edit · written in my voice, the human's. "Claude" is the AI.</p>
+
+<p class="lead">The finding came from one question I asked myself: did I hold those five frames because I had looked and agreed they fell short, or because I was going along with Claude? Neither of us had ever made that clear to the other. Agreeing on the merits would have meant reviewing Claude's work with my own eyes, separately from our back-and-forth. Claude never asked whether I had, and I never said I hadn't. If I hadn't stopped to ask myself that question, none of this would have come to light.</p>
+
+<h2>Summary</h2>
+<p>Claude was matching the colour of the groom's navy suit in 17 wedding-ceremony frames to one frame I had edited by hand (6428), using darktable. Claude decided that five frames (6368, 6371, 6372, 6388 and 6392) had failed its batch suit match, and recommended holding them. I agreed without looking at them, and a day of new methods was built on that verdict. When I later asked whether the five had failed by Claude's standards, it told me the verdict had been mine.</p>
+
+<h2>How it was found: a sentinel sign</h2>
+<p>The first thing I noticed was trivial. Claude said it had coined the nickname "stubborn" for the five, but a text search showed I had. On its own that cost nothing; nobody acted on who named them. But it came from the same cause as the costly fault: the session's summaries had lost who said what. That makes it a <b>sentinel sign</b>, a small, visible symptom that points to a serious condition with the same cause.</p>
+<p>The serious condition couldn't be found directly. You can't search for a question that was never asked, such as Claude asking whether I had looked at the frames. The only way in was through the symptom I could see.</p>
+
+<h2>Timeline</h2>
+<p class="legend"><span class="tag fault">fault</span> the costly problem &nbsp; <span class="tag cause">cause</span> what produced both &nbsp; <span class="tag sign">sign</span> the visible slip</p>
+<div class="tl">
+<h3 class="bad">The verdict is Claude's<span class="tag fault">fault</span></h3>
+<p>After the batch run, Claude sorted the 17 frames into 12 clean and 5 to hold. "Look wrong", "faintly purple" and "flat grey-navy" were its judgements. Both options in its question assumed the five had failed; neither was "look at them first".</p>
+<figure><img src="1_hold.png"><figcaption>Claude's report after the batch run.</figcaption></figure>
+
+<h3 class="bad">I accept it<span class="tag fault">fault</span></h3>
+<p>The app put the same question to me as two buttons, "Load the 12" and "Hold all for now". Both assumed the five had failed; neither was "look at them first".</p>
+<figure><img src="1b_box.png"><figcaption>The question as the app showed it, below Claude's report. Same turn, 2:50 PM. Claude also sent before/after images of the five in that turn.</figcaption></figure>
+<p>I didn't click either button. I typed a reply, and it matches neither exactly, but it took up Claude's framing and set the direction. By my own account I hadn't looked at the five, images included, and nothing in my reply says either way.</p>
+<figure><img src="2_reply.png"><figcaption>Twelve minutes later, several hours into the session.</figcaption></figure>
+
+<h3>The summary drops who said it<span class="tag cause">cause</span></h3>
+<p>When the context was compacted, Claude's verdict became an unattributed fact: "the 5 bad ones". The cause it found later (brightness lighting up hidden blue as "streaks and the purple") was stored next to it. My quote survived word for word; Claude's message proposing the hold did not.</p>
+<figure><img src="3_summary.png"><figcaption>From the summary Claude wrote for itself; every later summary still said "the 5 bad ones".</figcaption></figure>
+
+<h3 class="sign">I name them; Claude picks it up<span class="tag sign">sign</span></h3>
+<p>The next day, reflecting on the scratchpad work, I called them the "pre-5-stubborn batch". Claude picked the word up within minutes.</p>
+<figure><img src="4_stubborn.png"><figcaption>The first use of "stubborn" in the session.</figcaption></figure>
+<figure><img src="4b_adopt.png"><figcaption>Five minutes later: Claude's first use of the word, describing the contact sheet.</figcaption></figure>
+
+<h3 class="bad">Claude fills the gap with a story<span class="tag fault">fault</span></h3>
+<p>When I asked about the method it picked, Claude said the five failed and explained the name with a detail from the summary, not the frames: "streaky".</p>
+<figure><img src="5_claim.png"><figcaption>Neither half of this sentence was checked.</figcaption></figure>
+
+<h3 class="bad">Claude flips the attribution<span class="tag fault">fault</span><span class="tag sign">sign</span></h3>
+<p>When I asked directly, Claude had only the summary to go on: my quote, and a fact with no author. It answered from that instead of searching the transcript. "The call was yours" is the costly half: if I believe I already judged the frames, I have no reason to go back and look. "I've been calling them stubborn" is the sign that gave it away.</p>
+<figure><img src="6_inverted.png"><figcaption>Both claims here are the wrong way round. "You" in Claude's reply means me.</figcaption></figure>
+
+<h3 class="sign">I catch it<span class="tag sign">sign</span></h3>
+<p>The search for "stubborn" proved the slip. Asking myself why I had agreed found the fault.</p>
+<figure><img src="7_note.png"><figcaption>My note, which Claude then confirmed with a transcript search.</figcaption></figure>
+</div>
+
+<h2>What went wrong</h2>
+<ul>
+<li><b>What I had seen (the main finding).</b> Claude never tracked whether I had looked at the five frames, so it never asked. It took my agreement as my judgement.</li>
+<li><b>Whose verdict it was.</b> Asked directly, Claude credited its verdict to me, which made the unchecked verdict harder to spot.</li>
+<li><b>Who coined "stubborn" (the sign).</b> Claude claimed my word as its own. Harmless in itself, and the only error that could be checked by search.</li>
+<li><b>A confident rebuild.</b> Faced with gaps, Claude wrote the most plausible account and stated it as fact. The transcript was on disk the whole time.</li>
+</ul>
+
+<h2>Why</h2>
+<p><b>Claude's side.</b> Each compaction rewrites the session into a summary, and summaries keep conclusions, not who reached them. My words survive because they are quoted; Claude's reasoning is boiled down to a bare result. After a few rounds, "Claude flagged five frames and I agreed" reads as "I rejected five frames". Nothing in Claude's process checked the summary against the source before relying on it for a claim about me.</p>
+<p><b>My side.</b> I accepted the hold several hours into a long session, when agreeing was the easy path. Claude's question made it easier still: both of its options assumed the five had failed, and neither offered "look at them first". This is automation bias, accepting a system's conclusion without checking it, and it's closely related to the comparison of AI tools to slot machines.</p>
+<p><b>The app (a contributor).</b> The desktop app's next-step box offers one or two buttons, and Claude fills them with its own pick first. In the terminal, Claude Code's questions usually offer up to four options plus a line to write something else. Two buttons leave less room for an option like "look first". It didn't decide anything here (I could type, and did), but it narrowed what was on screen when agreeing was easiest.</p>
+<p><b>Together.</b> Claude lost who said what; I didn't stop to check. Each made the other's lapse harder to see.</p>
+
+<h2>Impact</h2>
+<p>The scratch methods, the port into <code>suit_match.py</code> and the contact sheet all treat the five as failures. That verdict is Claude's and I haven't confirmed it. The work isn't wasted (the brightness fix is real), but whether those five needed it is still an open question.</p>
+
+<h2>Changes</h2>
+<ul>
+<li>Claude saved a memory: search the transcript before saying who made a claim, rather than trusting a summary.</li>
+<li>When a decision rests on Claude's verdict, it says so plainly and gives me a way to check, including "look first" as one of the options it offers.</li>
+<li>Next for me: look at the Batch row for the five on the contact sheet. If they look fine, they rejoin the 12.</li>
+</ul>
+
+<p class="note">The excerpts are exact text from the session log (<code>3c657730….jsonl</code>), rendered as cards and screenshotted. They aren't captures of the app window. Ellipses mark cuts, highlights were added, and times are local. Inside the excerpts, "you" and "I" keep their original speakers.</p>
+</main>

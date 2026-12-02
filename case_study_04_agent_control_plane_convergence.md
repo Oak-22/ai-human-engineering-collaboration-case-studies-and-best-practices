@@ -1,10 +1,10 @@
-# Case Study 03: Agent-Control Plane Convergence Through In-Repo Emergence
+# Case Study 04: Agent-Control Plane Convergence Through In-Repo Emergence
 
 ## Summary
 
 This case study captures a practical pattern discovered while actively
-building in `myHealth`: the repository's agent-control structure evolved
-from a legacy instruction tree into a modern artifact-typed control
+building in a downstream product repository: its agent-control structure
+evolved from a legacy instruction tree into a modern artifact-typed control
 plane.
 
 The key insight was emergent rather than pre-planned. Real AI-human
@@ -76,10 +76,10 @@ The pattern was named **agent-control plane convergence**:
 
 This produced three stable layers:
 
-1. Checked-in canonical agent controls (`.github/instructions`,
+1. Checked-in canonical agent controls (`AGENTS.md`, `.github/instructions`,
    `.github/agents`, `.github/prompts`, `.github/skills`, `.github/hooks`)
 2. Local implementation overlays (ignored, optional, promotable)
-3. Private learning capture (`engineering_knowledge_base/`)
+3. Private learning capture (`engineering-knowledge-base/`)
 
 ## Human-AI Collaboration Lesson
 
@@ -99,6 +99,8 @@ not first-class active paths.
 Recommended template baseline:
 
 ```text
+AGENTS.md
+
 .github/
   copilot-instructions.md
   instructions/
@@ -113,7 +115,7 @@ scripts/
 docs/
   notes/
 
-engineering_knowledge_base/
+engineering-knowledge-base/
 ```
 
 ## Generalizable Principle
